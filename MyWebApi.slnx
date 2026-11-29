@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="DTO/DTO.csproj" Id="7407b691-7668-420f-90db-2f296df41a17" />
   <Project Path="Entities/Entities.csproj" Id="02f3924d-c190-49ed-bf3c-121f08ae083c" />
   <Project Path="MyWebApi/MyWebApi.csproj" />
   <Project Path="Repositorys/Repositorys.csproj" Id="aa1707b2-f1ef-44b3-bb04-e816d991e42a" />

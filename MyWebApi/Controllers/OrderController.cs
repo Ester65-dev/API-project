@@ -1,4 +1,6 @@
-﻿using Entities.Models;
+﻿using AutoMapper;
+using DTO;
+using Entities.Models;
 using Microsoft.AspNetCore.Mvc;
 using Service;
 
@@ -10,33 +12,39 @@ namespace MyWebApi.Controllers
     [ApiController]
     public class OrderController : ControllerBase
     {
+        IMapper _mapper;
         IOrderService orderService;
-        public OrderController(IOrderService orderService)
+        public OrderController(IOrderService orderService,IMapper mapper)
         {
             this.orderService = orderService;
+            this._mapper = mapper;
         }
         // GET: api/<OrderController>
         [HttpGet]
-        public IEnumerable<string> Get()
+        public async Task<IEnumerable<OrderDTOGet>> Get()
         {
-            return new string[] { "value1", "value2" };
+            IEnumerable<Order> orders = await orderService.GetOrder();
+            IEnumerable<OrderDTOGet> orderdto = _mapper.Map<IEnumerable<OrderDTOGet>>(orders);
+            return orderdto;
         }
-
-        // GET api/<OrderController>/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Order>> Get(int id)
+       // GET api/<OrderController>/5
+       [HttpGet("{id}")]
+        public async Task<ActionResult<OrderDTOGet>> Get(int id)
         {
-            if(orderService.GetOrderById(id)!=null)
-                return await orderService.GetOrderById(id);
-            return NoContent();
+            Order order= await orderService.GetOrderById(id);
+            OrderDTOGet orderDTO=_mapper.Map<OrderDTOGet>(order);
+            if (orderDTO == null) 
+                return NotFound();
+            return orderDTO;
         }
 
         // POST api/<OrderController>
         [HttpPost]
-        public async Task<ActionResult<Order>> Post([FromBody] Order order)
+        public async Task<ActionResult<Order>> Post([FromBody] OrderDTOGet orderdto)
         {
-            order=await orderService.Post(order);
-            return CreatedAtAction(nameof(Get), new { id = order.Id }, order);
+            Order order=_mapper.Map<Order>(orderdto);
+            var createorder=await orderService.Post(order);
+            return CreatedAtAction(nameof(Get), new { id = createorder.Id }, createorder);
         }
 
         // PUT api/<OrderController>/5

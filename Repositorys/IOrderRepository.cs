@@ -6,6 +6,6 @@ namespace Repositorys
     {
         Task<Order> PostOrder(Order order);
         Task<Order> GetOrderById(int id);
-
+        Task<IEnumerable<Order> >GetOrder();
     }
 }

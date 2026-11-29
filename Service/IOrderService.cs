@@ -6,5 +6,7 @@ namespace Service
     {
         Task<Order> Post(Order order);
         Task<Order> GetOrderById(int id);
+        Task<IEnumerable<Order>> GetOrder();
+
     }
 }

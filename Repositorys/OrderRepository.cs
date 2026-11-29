@@ -26,6 +26,9 @@ namespace Repositorys
             return await _dbContext.Orders.FindAsync(id);
         }
 
-
+        public async Task<IEnumerable<Order>> GetOrder()
+        {
+            return await _dbContext.Orders.ToListAsync();
+        }
     }
 }

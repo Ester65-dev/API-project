@@ -5,7 +5,7 @@ const validPass = async () => {
     const password = document.querySelector("#password").value;
     try {
         if (password == '')
-            throw ("enter password")
+            throw new Error("enter password")
         const respone = await fetch("api/Pass", {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -41,7 +41,8 @@ const postdata = async () => {
             body: JSON.stringify(user)
         });
         if (!respone.ok)
-            throw Error("שגיאה בהרשמה");
+            if (!respone.ok)
+                throw new Error(await respone.text() || "שגיאה בהרשמה");
         alert("נרשמת בהצלחה");
     }
     catch (e) {

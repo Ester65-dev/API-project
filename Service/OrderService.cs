@@ -27,5 +27,9 @@ namespace Service
             return await repository.GetOrderById(id);
         }
 
+        public async Task<IEnumerable<Order>> GetOrder()
+        {
+            return await repository.GetOrder();
+        }
     }
 }

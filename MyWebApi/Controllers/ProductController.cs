@@ -1,4 +1,5 @@
-﻿using Entities.Models;
+﻿using AutoMapper;
+using Entities.Models;
 using Microsoft.AspNetCore.Mvc;
 using Service;
 
@@ -12,24 +13,27 @@ namespace MyWebApi.Controllers
     {
 
 
-
+        IMapper mapper;
         IProductService ProductService;
 
-        public ProductController(IProductService ProductService)
+        public ProductController(IProductService ProductService, IMapper mapper)
         {
             this.ProductService = ProductService;
+            this.mapper = mapper;
         }
 
       
 
         // GET: api/<ProductController>
         [HttpGet]
-        public async Task<ActionResult<(List<Product> Items, int totalcount)>> GetProductsAsync(int position, int skip, string? desc, int? minPrice, int? maxPrice, int?[] categoryId)
+        public async Task<ActionResult<(List<Product> Items, int totalcount)>> GetProductsAsync(int position, int skip, string? desc, int? minPrice, int? maxPrice, [FromQuery] int?[] categoryId)
         {
-            (List<Product> Items, int totalcount) product =await ProductService.GetProductsAsync( position,  skip,   desc,   minPrice,   maxPrice,  categoryId);
-            if (product.Items != null)
-                return Ok(product);
-            return NotFound();
+            var (item, totalcount)=await ProductService.GetProductsAsync(position, skip, desc, minPrice, maxPrice, categoryId);
+            return Ok(new {item, totalcount});
+
+            //if ( != null)
+            //    return Ok(product);
+            //return NotFound();
         }
 
 
@@ -40,9 +44,10 @@ namespace MyWebApi.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Product>> Get(int id)
         {
-            if (ProductService.GetById(id)!=null)
-                return await ProductService.GetById(id);
-            return NoContent();
+            var x = await ProductService.GetById(id);
+            if (x == null)
+                return NotFound();
+            return x;
         }
 
         // POST api/<ProductController>
