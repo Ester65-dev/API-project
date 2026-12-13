@@ -14,7 +14,10 @@ dotnet run --project MyWebApi --launch-profile https        # ASPNETCORE_ENVIRON
 
 - Swagger UI is at `/swagger`, and the OpenAPI document is at `/openapi/v1.json`. Both are only enabled when the environment is `Development` or `shop`.
 - The static front-end pages are in `MyWebApi/wwwroot` (`home.html`, `UserDetails.html`, plus their JS files).
-- There is no test project and no linter.
+- Tests live in `Tests/` (xUnit + Moq). Run all: `dotnet test Tests/Tests.csproj`. Run one class or test: `dotnet test Tests/Tests.csproj --filter "FullyQualifiedName~UserRepositoryTests"` (or `~UserRepositoryTests.Login_WrongPassword_ReturnsNull`).
+  - `Tests/Repositories/Unit` mocks `estyUsersContext` with MockQueryable. `Tests/Repositories/Integration` runs the real repositories against an EF Core InMemory database (`Tests/TestData/TestDatabase.cs`), a fresh one per test.
+  - Services, controllers and the AutoMapper profile have unit tests only. Shared sample data is in `Tests/TestData/TestEntities.cs`, and controller and mapping tests use the real `Mapping` profile (`TestMapper`).
+- There is no linter.
 - `WebApi.csproj` at the repo root is a leftover stub. It is not in the solution, so build the solution or `MyWebApi/` rather than the root folder.
 
 ## Architecture

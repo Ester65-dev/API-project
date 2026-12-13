@@ -130,11 +130,15 @@ builder.Services.AddTransient<ISupplierRepository, SupplierRepository>();
 builder.Services.AddTransient<ISupplierService, SupplierService>();
 ```
 
+### 7. Tests (`Tests/`)
+
+Write the tests for every new or changed function, as `.claude/rules/testing.md` describes: repository unit and integration tests, and unit tests for the service, the mapping and the controller.
+
 ## Verify
 
 A missing registration or map compiles and fails only at runtime, so building is not enough.
 
-1. Run `dotnet build MyWebApi.slnx`.
+1. Run `dotnet build MyWebApi.slnx` and `dotnet test Tests/Tests.csproj`.
 2. Run the app (`dotnet run --project MyWebApi`, listens on `http://localhost:5175`) and call the endpoint: the success case, an id that does not exist, and an invalid body. Check the response body as well as the status code.
 3. POST, PUT and DELETE change the real shared database (`estyUsers` on `SRV2\PUPILS`). Ask before calling them with valid data.
 4. Stop the app you started. Report what was tested and what was not.
