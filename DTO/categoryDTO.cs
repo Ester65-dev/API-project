@@ -4,7 +4,6 @@ using System.Text;
 
 namespace DTO
 {
-    public record CategoryDTO(string CategoryName);
-
+public record CategoryDTO(int Id, string CategoryName);
 
 }

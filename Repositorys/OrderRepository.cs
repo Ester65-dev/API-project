@@ -23,12 +23,16 @@ namespace Repositorys
 
         public async Task<Order> GetOrderById(int id)
         {
-            return await _dbContext.Orders.FindAsync(id);
+            return await _dbContext.Orders
+             .Include(o => o.OrderItems).ThenInclude(i => i.Product)
+             .FirstOrDefaultAsync(o => o.Id == id);
         }
 
         public async Task<IEnumerable<Order>> GetOrder()
         {
-            return await _dbContext.Orders.ToListAsync();
+            return await _dbContext.Orders
+            .Include(o => o.OrderItems).ThenInclude(i => i.Product)
+                .ToListAsync();
         }
     }
 }

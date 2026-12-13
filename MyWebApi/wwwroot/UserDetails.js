@@ -9,7 +9,6 @@ const User = sessionStorage.getItem("CurrentUser")
 const nameUser1 = JSON.parse(User).firstName;
 const lastName1 = JSON.parse(User).lastName;
 const email1 = JSON.parse(User).email;
-const password1 = JSON.parse(User).password;
 const id = JSON.parse(User).id;
 
 title.textContent = title.textContent+ " "+ nameUser1
@@ -23,7 +22,7 @@ const writeTheUser =  () => {
     fname2.value=nameUser1
     lname2.value=lastName1
     email2.value=email1
-    password2.value=password1
+    password2.value=""
 
     details.style.display="block"
 }
@@ -44,6 +43,9 @@ const put = async() => {
     };
 
     try {
+        
+        if (!(await ValidPass()))
+             return;
 
         const respone = await fetch(`api/Users/${id}`, {
             method: 'PUT',

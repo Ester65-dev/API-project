@@ -2,7 +2,7 @@
 using Entities.Models;
 using Microsoft.AspNetCore.Mvc;
 using Service;
-
+using DTO;
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace MyWebApi.Controllers
@@ -24,48 +24,32 @@ namespace MyWebApi.Controllers
 
       
 
-        // GET: api/<ProductController>
         [HttpGet]
-        public async Task<ActionResult<(List<Product> Items, int totalcount)>> GetProductsAsync(int position, int skip, string? desc, int? minPrice, int? maxPrice, [FromQuery] int?[] categoryId)
+        public async Task<ActionResult<ProductsPageDTO>> GetProductsAsync(
+             int position = 1, int skip = 10, string? desc = null,
+             int? minPrice = null, int? maxPrice = null, [FromQuery] int?[]? categoryId = null)
         {
-            var (item, totalcount)=await ProductService.GetProductsAsync(position, skip, desc, minPrice, maxPrice, categoryId);
-            return Ok(new {item, totalcount});
+             if (position < 1 || skip < 1)
+                  return BadRequest("position and skip must be at least 1");
 
-            //if ( != null)
-            //    return Ok(product);
-            //return NotFound();
+             var (items, totalCount) = await ProductService.GetProductsAsync(
+              position, skip, desc, minPrice, maxPrice, categoryId ?? []);
+            return Ok(new ProductsPageDTO(mapper.Map<List<ProductDTOGet>>(items), totalCount));
         }
 
 
 
 
 
-        // GET api/<ProductController>/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Product>> Get(int id)
+        public async Task<ActionResult<ProductDTOGet>> Get(int id)
         {
-            var x = await ProductService.GetById(id);
-            if (x == null)
-                return NotFound();
-            return x;
+        var product = await ProductService.GetById(id);
+        if (product == null)
+             return NotFound();
+        return Ok(mapper.Map<ProductDTOGet>(product));
         }
 
-        // POST api/<ProductController>
-        [HttpPost]
-        public void Post([FromBody] string value)
-        {
-        }
-
-        // PUT api/<ProductController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<ProductController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
+       
     }
 }

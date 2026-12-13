@@ -16,9 +16,9 @@ namespace Service
         }
 
 
-
         public async Task<Order> Post(Order order)
         {
+            order.OrderDate = DateOnly.FromDateTime(DateTime.Now);
             return await repository.PostOrder(order);
         }
 

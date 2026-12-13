@@ -24,7 +24,7 @@ namespace Repositorys
             && ((categoryId.Length == 0) ? (true) : (categoryId.Contains(product.CategoryId)))
             ).OrderBy(Product => Product.Price);
 
-            Console.WriteLine(query.ToQueryString());
+           
             List<Product> products = await query.Skip((position-1)*skip).Take(skip).Include(product=>product.Category).ToListAsync();
             var total = await query.CountAsync();
             return (products, total);
@@ -32,7 +32,7 @@ namespace Repositorys
 
         public async Task<Product> GetById(int id)
         {
-            return await _dbContext.Products.FindAsync(id);
+            return await _dbContext.Products.Include(p => p.Category).FirstOrDefaultAsync(p => p.Id == id);
         }
     }
 }

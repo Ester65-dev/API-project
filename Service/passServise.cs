@@ -9,8 +9,9 @@ namespace Service
     {
         public int Post(string pass)
         {
-            int res= Zxcvbn.Core.EvaluatePassword(pass).Score;
-            return res;
+            if (string.IsNullOrEmpty(pass))
+                return 0;
+            return Zxcvbn.Core.EvaluatePassword(pass).Score;
             
         }
     }

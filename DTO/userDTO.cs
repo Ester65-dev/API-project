@@ -18,4 +18,10 @@ namespace DTO
         [Required] string Email,
         [Required] string Password
         );
+
+    public record UserDtoUpdate(
+        string FirstName,
+        string LastName, string Email, 
+        string Password
+        );
 }

@@ -19,6 +19,7 @@ namespace MyWebApi.Controllers
             this.orderService = orderService;
             this._mapper = mapper;
         }
+
         // GET: api/<OrderController>
         [HttpGet]
         public async Task<IEnumerable<OrderDTOGet>> Get()
@@ -27,36 +28,26 @@ namespace MyWebApi.Controllers
             IEnumerable<OrderDTOGet> orderdto = _mapper.Map<IEnumerable<OrderDTOGet>>(orders);
             return orderdto;
         }
-       // GET api/<OrderController>/5
-       [HttpGet("{id}")]
+
+
+        [HttpGet("{id}")]
         public async Task<ActionResult<OrderDTOGet>> Get(int id)
         {
-            Order order= await orderService.GetOrderById(id);
-            OrderDTOGet orderDTO=_mapper.Map<OrderDTOGet>(order);
-            if (orderDTO == null) 
+             Order order = await orderService.GetOrderById(id);
+            if (order == null)
                 return NotFound();
-            return orderDTO;
+            return Ok(_mapper.Map<OrderDTOGet>(order));
         }
 
-        // POST api/<OrderController>
         [HttpPost]
-        public async Task<ActionResult<Order>> Post([FromBody] OrderDTOGet orderdto)
+        public async Task<ActionResult<OrderDTOGet>> Post([FromBody] OrderDTOCreate orderDto)
         {
-            Order order=_mapper.Map<Order>(orderdto);
-            var createorder=await orderService.Post(order);
-            return CreatedAtAction(nameof(Get), new { id = createorder.Id }, createorder);
+           Order order = _mapper.Map<Order>(orderDto);
+           Order created = await orderService.Post(order);
+           Order full = await orderService.GetOrderById(created.Id);
+           return CreatedAtAction(nameof(Get), new { id = full.Id }, _mapper.Map<OrderDTOGet>(full));
         }
 
-        // PUT api/<OrderController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<OrderController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
+       
     }
 }

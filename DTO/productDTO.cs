@@ -9,10 +9,10 @@ namespace DTO
         int Id,
         string ProductName,
         string CategoryName,
-        decimal Price,
+        int? Price,
         string Description,
         string ImageName
         );
 
-
+    public record ProductsPageDTO(List<ProductDTOGet> Items, int TotalCount);
 }

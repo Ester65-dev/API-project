@@ -23,38 +23,12 @@ namespace MyWebApi.Controllers
 
         // GET: api/<CategoryController>
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Category>>> Get()
+        public async Task<ActionResult<IEnumerable<CategoryDTO>>> Get()
         {
+            IEnumerable<Category> categories = await categoryService.GetCategory();
+            return Ok(mapper.Map<IEnumerable<CategoryDTO>>(categories));
+        }   
 
-            IEnumerable < Category > categories= await categoryService.GetCategory();
-            if(categories!=null)
-                return Ok(mapper.Map<IEnumerable<CategoryDTO>>(categories));
-            return NotFound();
-        }
-
-        // GET api/<CategoryController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
-        }
-
-        // POST api/<CategoryController>
-        [HttpPost]
-        public void Post([FromBody] string value)
-        {
-        }
-
-        // PUT api/<CategoryController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<CategoryController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
+      
     }
 }
